@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Incident Report - {{ title }}</title>
+  <style>
+    body { font-family: Arial, sans-serif; font-size: 12px; margin: 20px; }
+    h1, h2, h3 { color: #333333; }
+    .meta-table { width: 100%; border-collapse: collapse; margin-bottom: 16px; }
+    .meta-table th, .meta-table td { border: 1px solid #cccccc; padding: 6px; }
+    .section { margin-bottom: 18px; }
+    .section-title { font-weight: bold; margin-bottom: 6px; }
+    .evidence-table { width: 100%; border-collapse: collapse; }
+    .evidence-table th, .evidence-table td { border: 1px solid #cccccc; padding: 6px; }
+  </style>
+</head>
+<body>
+  <h1>Incident Report</h1>
+
+  <table class="meta-table">
+    <tr>
+      <th>Title</th>
+      <td>{{ title }}</td>
+    </tr>
+    <tr>
+      <th>Severity</th>
+      <td>{{ severity }}</td>
+    </tr>
+    <tr>
+      <th>Status</th>
+      <td>{{ status }}</td>
+    </tr>
+    <tr>
+      <th>Analyst</th>
+      <td>{{ analyst }}</td>
+    </tr>
+    <tr>
+      <th>Detected at</th>
+      <td>{{ detected_at }}</td>
+    </tr>
+    <tr>
+      <th>Reported at</th>
+      <td>{{ reported_at }}</td>
+    </tr>
+  </table>
+
+  <div class="section">
+    <div class="section-title">Summary</div>
+    <div>{{ summary }}</div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Impact</div>
+    <div>{{ impact }}</div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Recommendations</div>
+    <div>{{ recommendations }}</div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Evidence</div>
+    <table class="evidence-table">
+      <thead>
+        <tr>
+          <th>Description</th>
+          <th>Reference</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for item in evidence %}
+        <tr>
+          <td>{{ item.description }}</td>
+          <td>{{ item.reference }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  {% if metadata %}
+  <div class="section">
+    <div class="section-title">Additional Metadata</div>
+    <pre>{{ metadata | tojson(indent=2) }}</pre>
+  </div>
+  {% endif %}
+
+</body>
+</html>

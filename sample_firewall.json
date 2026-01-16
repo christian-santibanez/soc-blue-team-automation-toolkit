@@ -1,0 +1,23 @@
+[
+  {
+    "source_ip": "10.0.0.10",
+    "dest_ip": "192.168.1.10",
+    "dest_port": 80,
+    "timestamp": "2024-01-01T10:00:00Z",
+    "action": "ALLOW"
+  },
+  {
+    "source_ip": "10.0.0.10",
+    "dest_ip": "192.168.1.11",
+    "dest_port": 81,
+    "timestamp": "2024-01-01T10:00:05Z",
+    "action": "ALLOW"
+  },
+  {
+    "source_ip": "10.0.0.10",
+    "dest_ip": "192.168.1.12",
+    "dest_port": 82,
+    "timestamp": "2024-01-01T10:00:10Z",
+    "action": "ALLOW"
+  }
+]
